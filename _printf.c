@@ -49,6 +49,49 @@ int print_percent(void)
 }
 
 /**
+ * print_int - prints an integer
+ * @args: list of arguments
+ *
+ * Return: number of printed characters
+ */
+int print_int(va_list args)
+{
+	int n, count, i;
+	unsigned int num;
+	long int value;
+	char buffer[12];
+
+	n = va_arg(args, int);
+	count = 0;
+	value = n;
+	if (value < 0)
+	{
+		count += write(1, "-", 1);
+		num = (unsigned int)(-value);
+	}
+	else
+		num = (unsigned int)value;
+
+	if (num == 0)
+		return (count + write(1, "0", 1));
+
+	i = 0;
+	while (num > 0)
+	{
+		buffer[i] = (num % 10) + '0';
+		num /= 10;
+		i++;
+	}
+	while (i > 0)
+	{
+		i--;
+		count += write(1, &buffer[i], 1);
+	}
+
+	return (count);
+}
+
+/**
  * _printf - produces output according to a format
  * @format: character string
  *
@@ -77,6 +120,8 @@ int _printf(const char *format, ...)
 				count += print_char(args);
 			else if (format[i] == 's')
 				count += print_string(args);
+			else if (format[i] == 'd' || format[i] == 'i')
+				count += print_int(args);
 			else if (format[i] == '%')
 				count += print_percent();
 			else
