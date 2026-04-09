@@ -25,3 +25,4 @@ gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c
 ## Visual Presentation
 
 For the oral presentation, see `FLOWCHART.md`.
+The visual diagram image is available in `flowchart_printf.svg`.
