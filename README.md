@@ -14,9 +14,14 @@ The current version of `_printf` handles:
 
 - `main.h`: prototypes and required headers
 - `_printf.c`: core implementation and basic helpers
+- `FLOWCHART.md`: visual flowchart of `_printf`
 
 ## Compilation
 
 ```sh
 gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c
 ```
+
+## Visual Presentation
+
+For the oral presentation, see `FLOWCHART.md`.
